@@ -28,10 +28,12 @@ export type Person = {
   born: string;
   died: string;
   summary: string;
-  occupation: string;
-  birthPlace: string;
-  deathPlace: string;
-  nationality: string;
+  biography?: string;
+  keyFacts?: string[];
+  occupation?: string;
+  birthPlace?: string;
+  deathPlace?: string;
+  nationality?: string;
   knownFor: string[];
   works: string[];
   inventions: string[];

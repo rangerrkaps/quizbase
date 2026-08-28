@@ -68,6 +68,7 @@ export default async function PersonPage({
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Aliases", person.aliases.join(", ") || "None listed"],
+            ["Nationality", person.nationality],
             ["Occupation / role", person.occupation],
             ["Born", `${person.born} · ${person.birthPlace}`],
             ["Died", `${person.died} · ${person.deathPlace}`],
@@ -79,13 +80,20 @@ export default async function PersonPage({
           ))}
         </div>
 
+        {person.biography && <div className="mt-8 rounded-xl border border-white/10 bg-white/[0.025] p-5"><p className="text-xs uppercase tracking-widest text-blue-400">Biography</p><p className="mt-3 leading-7 text-zinc-400">{person.biography}</p></div>}
+
       </section>
 
       <section className="mx-auto max-w-5xl px-6 pb-12">
-        <h2 className="text-3xl font-bold">Why They Matter</h2>
+        <h2 className="text-3xl font-bold">Why They Matter and Key Facts</h2>
         <div className="mt-6 grid gap-3 md:grid-cols-2">
           {person.knownFor.map((fact) => <div key={fact} className="rounded-xl border border-white/10 bg-white/[0.025] p-5 text-zinc-400">{fact}</div>)}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 pb-12">
+        <h2 className="text-3xl font-bold">Timeline</h2>
+        <div className="mt-6 space-y-3">{person.timeline.map((item) => <div key={`${item.date}-${item.description}`} className="rounded-xl border border-white/10 bg-white/[0.025] p-5"><p className="text-sm text-blue-400">{item.date}</p><p className="mt-2 text-zinc-400">{item.description}</p></div>)}</div>
       </section>
 
 
@@ -114,6 +122,8 @@ export default async function PersonPage({
 
       </section>
 
+      {person.tags.length > 0 || person.notableQuotes.length > 0 ? <section className="mx-auto max-w-5xl px-6 pb-12"><h2 className="text-3xl font-bold">Tags and Notable Quotes</h2><div className="mt-6 flex flex-wrap gap-2">{person.tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-400">{tag}</span>)}</div>{person.notableQuotes.length > 0 && <div className="mt-4 space-y-3">{person.notableQuotes.map((quote) => <blockquote key={quote} className="border-l-2 border-blue-400/50 pl-4 text-zinc-400">{quote}</blockquote>)}</div>}</section> : null}
+
       <section className="mx-auto max-w-5xl px-6 pb-12">
         <h2 className="text-3xl font-bold">Works and Inventions</h2>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -122,12 +132,7 @@ export default async function PersonPage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-6 pb-12">
-        <h2 className="text-3xl font-bold">Institutions and Places</h2>
-        <div className="mt-6 flex flex-wrap gap-3">
-          {[...person.organizations, ...person.places].map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300">{item}</span>)}
-        </div>
-      </section>
+      {person.organizations.length > 0 || person.places.length > 0 ? <section className="mx-auto max-w-5xl px-6 pb-12"><h2 className="text-3xl font-bold">Organizations and Places</h2><div className="mt-6 grid gap-4 md:grid-cols-2">{person.organizations.length > 0 && <div><p className="mb-3 text-sm font-semibold text-zinc-300">Organizations / institutions</p><div className="flex flex-wrap gap-2">{person.organizations.map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-zinc-400">{item}</span>)}</div></div>}{person.places.length > 0 && <div><p className="mb-3 text-sm font-semibold text-zinc-300">Places</p><div className="flex flex-wrap gap-2">{person.places.map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-zinc-400">{item}</span>)}</div></div>}</div></section> : null}
 
 
       {/* ACHIEVEMENTS */}
@@ -178,7 +183,7 @@ export default async function PersonPage({
       <section className="mx-auto max-w-5xl px-6 pb-12">
         <h2 className="text-3xl font-bold">Related Events and Topics</h2>
         <div className="mt-6 flex flex-wrap gap-3">
-          {person.relatedEvents.map((eventId) => { const event = events.find((item) => item.id === eventId); return event ? <Link key={event.id} href={`/events/${event.id}`} className="rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-2 text-sm text-blue-300">{event.name}</Link> : null; })}
+          {person.relatedEvents.map((eventId) => { const event = events.find((item) => item.id === eventId); return event ? <Link key={event.id} href={`/events/${event.id}`} className="rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-2 text-sm text-blue-300">{event.name}</Link> : <span key={eventId} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-400">{eventId}</span>; })}
           {person.relatedTopics.map((topicName) => { const topic = topics.find((item) => item.id === topicName || item.name.toLowerCase() === topicName.toLowerCase()); return topic ? <Link key={topic.id} href={`/topics/${topic.id}`} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300">{topic.name}</Link> : <span key={topicName} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300">{topicName}</span>; })}
         </div>
       </section>
@@ -226,6 +231,7 @@ export default async function PersonPage({
         <h2 className="text-3xl font-bold">
           Sample Question
         </h2>
+        {person.keyFacts && person.keyFacts.length > 0 && <div className="mt-6"><h3 className="text-xl font-semibold">Key Facts</h3><div className="mt-3 grid gap-3 md:grid-cols-2">{person.keyFacts.map((fact) => <div key={fact} className="rounded-xl border border-white/10 bg-white/[0.025] p-5 text-zinc-400">{fact}</div>)}</div></div>}
 
         {[...person.questions, ...relatedQuestions].filter((question, index, all) => all.findIndex((item) => item.id === question.id) === index).map((question) => (
 
@@ -244,6 +250,10 @@ export default async function PersonPage({
 
             <p className="mt-2 text-sm text-zinc-500">
               Difficulty: {question.difficulty}
+            </p>
+
+            <p className="mt-2 text-xs text-zinc-600">
+              {question.type} · {question.source} · {question.topic ?? "General Knowledge"}
             </p>
 
           </div>

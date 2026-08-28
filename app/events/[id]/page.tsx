@@ -70,6 +70,10 @@ export default async function EventPage({
           {event.description}
         </p>
 
+        <p className="mt-3 max-w-3xl leading-7 text-zinc-500">
+          {event.summary}
+        </p>
+
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[["Period", event.period], ["Date range", `${event.startDate} – ${event.endDate}`], ["Location", event.location], ["Places", event.importantPlaces.join(", ")]].map(([label, value]) => <div key={label} className="rounded-xl border border-white/10 bg-white/[0.025] p-4"><p className="text-xs uppercase tracking-widest text-blue-400">{label}</p><p className="mt-2 text-sm text-zinc-300">{value}</p></div>)}
         </div>
@@ -109,6 +113,13 @@ export default async function EventPage({
         </div>
 
       </section>
+
+        <section className="mx-auto max-w-5xl px-6 pb-12">
+          <h2 className="text-3xl font-bold">Related Events</h2>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {event.relatedEvents.map((eventId) => { const related = events.find((item) => item.id === eventId); return related ? <Link key={related.id} href={`/events/${related.id}`} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 hover:border-blue-400/50">{related.name}</Link> : <span key={eventId} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300">{eventId}</span>; })}
+          </div>
+        </section>
 
       <section className="mx-auto max-w-5xl px-6 pb-12">
         <h2 className="text-3xl font-bold">Consequences and Long-term Impact</h2>
@@ -161,6 +172,18 @@ export default async function EventPage({
 
       </section>
 
+      <section className="mx-auto max-w-5xl px-6 pb-12">
+        <h2 className="text-3xl font-bold">Timeline</h2>
+        <div className="mt-6 space-y-3">
+          {event.timeline.map((item) => (
+            <div key={`${item.date}-${item.description}`} className="rounded-xl border border-white/10 bg-white/[0.025] p-5">
+              <p className="text-sm text-blue-400">{item.date}</p>
+              <p className="mt-2 text-zinc-400">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
 
       {/* RELATED TOPICS */}
 
@@ -180,7 +203,7 @@ export default async function EventPage({
 
       <section className="mx-auto max-w-5xl px-6 pb-12">
         <h2 className="text-3xl font-bold">Quiz Clues and Questions</h2>
-        <div className="mt-6 grid gap-3 md:grid-cols-2">{event.quizClues.map((clue) => <div key={clue} className="rounded-xl border border-white/10 bg-white/[0.025] p-5 text-zinc-400">{clue}</div>)}{relatedQuestions.map((question) => <div key={question.id} className="rounded-xl border border-blue-400/20 bg-blue-400/5 p-5"><p>{question.question}</p><p className="mt-2 text-sm text-blue-400">Answer: {question.answer}</p></div>)}</div>
+        <div className="mt-6 grid gap-3 md:grid-cols-2">{event.quizClues.map((clue) => <div key={clue} className="rounded-xl border border-white/10 bg-white/[0.025] p-5 text-zinc-400">{clue}</div>)}{[...event.questions, ...relatedQuestions].filter((question, index, all) => all.findIndex((item) => item.id === question.id) === index).map((question) => <div key={question.id} className="rounded-xl border border-blue-400/20 bg-blue-400/5 p-5"><p>{question.question}</p><p className="mt-2 text-sm text-blue-400">Answer: {question.answer}</p><p className="mt-1 text-xs text-zinc-500">{question.type} · {question.difficulty} · {question.source}</p></div>)}</div>
       </section>
 
 
