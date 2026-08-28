@@ -1,0 +1,2 @@
+import { createTopic } from "../helpers";
+export const topics = [createTopic({ id: "cinema", name: "Cinema", category: "Cinema", summary: "Film movements, industries, awards, directors and screen language.", keyFacts: ["Cinema combines image, sound, performance and editing."], importantPeople: ["Charlie Chaplin", "Akira Kurosawa", "Satyajit Ray"], importantEvents: ["Birth of cinema", "Cannes Film Festival founded"], relatedTopics: ["Arts", "Technology"], icon: "🎬", description: "Films, movements, creators and awards." })];

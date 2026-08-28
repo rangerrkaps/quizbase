@@ -1,0 +1,2 @@
+import { make } from "./films";
+export const cinema = [make("cinema-people", "Major cinema people", "People", "20th century onward", "Global", "Directors, actors, composers and producers whose work shaped screen culture.", ["Charlie Chaplin", "Alfred Hitchcock", "Satyajit Ray", "Steven Spielberg"], ["Modern Times", "Vertigo", "Pather Panchali", "Jaws"], ["Major studios", "Film archives"], ["director", "actor", "producer"] )];

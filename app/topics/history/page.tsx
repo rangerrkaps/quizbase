@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const sections = [
   {
     title: "Ancient History",
@@ -34,12 +36,12 @@ export default function HistoryPage() {
       <nav className="border-b border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-5">
 
-          <a
+          <Link
             href="/"
             className="text-xl font-bold tracking-tight"
           >
             QUIZ<span className="text-blue-400">BASE</span>
-          </a>
+          </Link>
 
         </div>
       </nav>

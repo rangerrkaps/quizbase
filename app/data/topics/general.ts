@@ -1,0 +1,2 @@
+import { createTopic } from "../helpers";
+export const topics = [createTopic({ id: "general-knowledge", name: "General Knowledge", category: "General", summary: "A connected index of facts, people, places, events and ideas.", keyFacts: ["Good quiz knowledge grows through connections between subjects."], importantPeople: [], importantEvents: [], relatedTopics: ["History", "Science", "Sports"], icon: "✦", description: "A connected starting point for curious quizzers." })];

@@ -1,0 +1,24 @@
+import { createPeople } from "../helpers";
+
+export const people = createPeople("Technology", [
+  { id: "ada-lovelace", name: "Ada Lovelace", country: "United Kingdom", era: "19th century", summary: "Mathematician whose notes on the Analytical Engine are often described as the first computer program.", connections: ["Charles Babbage", "Analytical Engine"] },
+  { id: "charles-babbage", name: "Charles Babbage", country: "United Kingdom", era: "19th century", summary: "Inventor who designed the Difference Engine and Analytical Engine.", connections: ["Ada Lovelace", "Mechanical computer"] },
+  { id: "alan-turing", name: "Alan Turing", country: "United Kingdom", era: "20th century", summary: "Computer science pioneer whose work in computability and codebreaking helped shape modern computing.", connections: ["Turing machine", "Bletchley Park", "Enigma"] },
+  { id: "john-von-neumann", name: "John von Neumann", country: "Hungary / United States", era: "20th century", summary: "Mathematician whose stored-program architecture became foundational to general-purpose computers.", connections: ["EDVAC", "Manhattan Project", "Game theory"] },
+  { id: "grace-hopper", name: "Grace Hopper", country: "United States", era: "20th century", summary: "Computer scientist who helped develop COBOL and popularized compiler-based programming.", connections: ["COBOL", "Compiler"] },
+  { id: "dennis-ritchie", name: "Dennis Ritchie", country: "United States", era: "20th century", summary: "Computer scientist who created C and co-developed Unix.", connections: ["C", "Unix", "Ken Thompson"] },
+  { id: "ken-thompson", name: "Ken Thompson", country: "United States", era: "20th–21st century", summary: "Computer scientist who co-created Unix and the Go programming language.", connections: ["Unix", "C", "Google"] },
+  { id: "tim-berners-lee", name: "Tim Berners-Lee", country: "United Kingdom", era: "20th–21st century", summary: "Inventor of the World Wide Web while working at CERN.", connections: ["World Wide Web", "CERN", "HTTP"] },
+  { id: "steve-jobs", name: "Steve Jobs", country: "United States", era: "20th–21st century", summary: "Apple co-founder who helped popularize the Macintosh, iPod, iPhone and iPad.", connections: ["Apple", "iPhone", "Pixar"] },
+  { id: "steve-wozniak", name: "Steve Wozniak", country: "United States", era: "20th–21st century", summary: "Engineer and Apple co-founder who designed the Apple I and Apple II.", connections: ["Apple", "Apple II", "Personal computer"] },
+  { id: "bill-gates", name: "Bill Gates", country: "United States", era: "20th–21st century", summary: "Microsoft co-founder who helped make personal-computer software widely accessible.", connections: ["Microsoft", "Windows", "Personal computer"] },
+  { id: "paul-allen", name: "Paul Allen", country: "United States", era: "20th–21st century", summary: "Microsoft co-founder and technology investor.", connections: ["Microsoft", "Altair 8800", "Bill Gates"] },
+  { id: "vint-cerf", name: "Vint Cerf", country: "United States", era: "20th–21st century", summary: "Internet pioneer who co-designed TCP/IP.", connections: ["Internet", "TCP/IP", "Robert Kahn"] },
+  { id: "robert-kahn", name: "Robert Kahn", country: "United States", era: "20th–21st century", summary: "Engineer who co-designed TCP/IP and helped shape the architecture of the Internet.", connections: ["Internet", "TCP/IP", "Vint Cerf"] },
+  { id: "linus-torvalds", name: "Linus Torvalds", country: "Finland", era: "20th–21st century", summary: "Creator of the Linux kernel and Git version-control system.", connections: ["Linux", "Git", "Open source"] },
+  { id: "larry-page", name: "Larry Page", country: "United States", era: "20th–21st century", summary: "Google co-founder who helped develop its search technology.", connections: ["Google", "PageRank", "Sergey Brin"] },
+  { id: "sergey-brin", name: "Sergey Brin", country: "United States", era: "20th–21st century", summary: "Google co-founder and computer scientist.", connections: ["Google", "Search engines", "Larry Page"] },
+  { id: "jeff-bezos", name: "Jeff Bezos", country: "United States", era: "20th–21st century", summary: "Founder of Amazon who expanded online retail and cloud computing through AWS.", connections: ["Amazon", "AWS", "E-commerce"] },
+  { id: "elon-musk", name: "Elon Musk", country: "South Africa / United States", era: "20th–21st century", summary: "Technology entrepreneur associated with electric vehicles, rockets and online platforms.", connections: ["Tesla", "SpaceX", "Reusable rockets"] },
+  { id: "satoshi-nakamoto", name: "Satoshi Nakamoto", country: "Unknown", era: "21st century", summary: "Pseudonymous author of Bitcoin's 2008 white paper and creator of its initial software.", connections: ["Bitcoin", "Blockchain", "Cryptocurrency"] },
+]);

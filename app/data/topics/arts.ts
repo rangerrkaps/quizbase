@@ -1,0 +1,2 @@
+import { createTopic } from "../helpers";
+export const topics = [createTopic({ id: "arts", name: "Arts", category: "Arts", summary: "Visual art, music, literature and the creative traditions behind culture.", keyFacts: ["Art movements reflect the materials, ideas and societies of their time."], importantPeople: ["Leonardo da Vinci", "Mozart", "William Shakespeare"], importantEvents: ["The Renaissance"], relatedTopics: ["Cinema", "History"], icon: "🎨", description: "Visual art, music and creative traditions." })];

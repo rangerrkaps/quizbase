@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { people } from "../../data/people";
+import { people } from "../../data";
 
 export default async function PersonPage({
   params,

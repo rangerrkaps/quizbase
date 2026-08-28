@@ -1,14 +1,5 @@
 import Link from "next/link";
-
-const events: Array<{
-  id: string;
-  name: string;
-  category: string;
-  date: string;
-  location: string;
-  summary: string;
-  relatedTopics: string[];
-}> = [];
+import { events } from "../data";
 
 export default function EventsPage() {
   return (

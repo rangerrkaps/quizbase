@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { events } from "../../data/events";
-import { people } from "../../data/people";
+import { events, people } from "../../data";
 
 export default async function EventPage({
   params,

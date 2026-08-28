@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { topics } from "../data/topics";
+import { topics } from "../data";
 
 export default function TopicsPage() {
   return (

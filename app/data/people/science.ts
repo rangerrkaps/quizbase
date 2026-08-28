@@ -1,0 +1,19 @@
+import { createPeople } from "../helpers";
+
+export const people = createPeople("Science", [
+  { id: "charles-darwin", name: "Charles Darwin", country: "United Kingdom", era: "19th century", summary: "Naturalist who formulated evolution by natural selection.", connections: ["On the Origin of Species", "Natural selection"] },
+  { id: "marie-curie", name: "Marie Curie", country: "Poland / France", era: "19th–20th century", summary: "Physicist and chemist who pioneered research on radioactivity and won two Nobel Prizes.", connections: ["Radioactivity", "Nobel Prize", "Pierre Curie"] },
+  { id: "albert-einstein", name: "Albert Einstein", country: "Germany / Switzerland / United States", era: "20th century", summary: "Physicist whose theories of relativity transformed modern physics.", connections: ["Relativity", "Photoelectric effect", "Nobel Prize"] },
+  { id: "nikola-tesla", name: "Nikola Tesla", country: "Serbia / United States", era: "19th–20th century", summary: "Inventor and electrical engineer central to the development of alternating-current power systems.", connections: ["Alternating current", "Induction motor", "Westinghouse"] },
+  { id: "michael-faraday", name: "Michael Faraday", country: "United Kingdom", era: "19th century", summary: "Experimental scientist whose work established foundations of electromagnetism and electrochemistry.", connections: ["Electromagnetic induction", "Faraday cage"] },
+  { id: "james-clerk-maxwell", name: "James Clerk Maxwell", country: "United Kingdom", era: "19th century", summary: "Physicist who unified electricity, magnetism and light in Maxwell's equations.", connections: ["Electromagnetism", "Maxwell's equations"] },
+  { id: "louis-pasteur", name: "Louis Pasteur", country: "France", era: "19th century", summary: "Chemist and microbiologist who advanced germ theory, vaccination and pasteurization.", connections: ["Germ theory", "Rabies vaccine"] },
+  { id: "gregor-mendel", name: "Gregor Mendel", country: "Austrian Empire", era: "19th century", summary: "Monk whose pea experiments established foundational laws of heredity.", connections: ["Genetics", "Pea plants"] },
+  { id: "dmitri-mendeleev", name: "Dmitri Mendeleev", country: "Russia", era: "19th century", summary: "Chemist who created an early periodic table and predicted undiscovered elements.", connections: ["Periodic table", "Chemistry"] },
+  { id: "stephen-hawking", name: "Stephen Hawking", country: "United Kingdom", era: "20th–21st century", summary: "Theoretical physicist known for work on black holes and cosmology.", connections: ["Hawking radiation", "Black holes"] },
+  { id: "richard-feynman", name: "Richard Feynman", country: "United States", era: "20th century", summary: "Physicist who contributed to quantum electrodynamics and popular science education.", connections: ["Quantum electrodynamics", "Manhattan Project"] },
+  { id: "niels-bohr", name: "Niels Bohr", country: "Denmark", era: "20th century", summary: "Physicist who developed an influential model of the atom and interpreted quantum theory.", connections: ["Quantum mechanics", "Copenhagen interpretation"] },
+  { id: "erwin-schrodinger", name: "Erwin Schrödinger", country: "Austria", era: "20th century", summary: "Physicist whose wave equation is central to quantum mechanics.", aliases: ["Erwin Schrodinger"], connections: ["Schrödinger equation", "Quantum mechanics"] },
+  { id: "rosalind-franklin", name: "Rosalind Franklin", country: "United Kingdom", era: "20th century", summary: "Chemist whose X-ray diffraction work provided crucial evidence about DNA structure.", connections: ["DNA", "Photo 51", "X-ray crystallography"] },
+  { id: "c-v-raman", name: "C. V. Raman", country: "India", era: "20th century", summary: "Physicist who discovered the Raman effect and received the 1930 Nobel Prize in Physics.", connections: ["Raman effect", "Nobel Prize"] },
+]);

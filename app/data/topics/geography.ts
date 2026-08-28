@@ -1,0 +1,2 @@
+import { createTopic } from "../helpers";
+export const topics = [createTopic({ id: "geography", name: "Geography", category: "Geography", summary: "Places, landscapes, borders, climate and the ways people shape space.", keyFacts: ["Physical and human geography are closely connected."], importantPeople: ["Ibn Battuta", "Marco Polo"], importantEvents: ["Age of Exploration"], relatedTopics: ["History", "Environment"], icon: "🧭", description: "Places, maps, landscapes and the planet." })];

@@ -1,0 +1,2 @@
+import { createTopic } from "../helpers";
+export const topics = [createTopic({ id: "sports", name: "Sports", category: "Sports", summary: "Rules, records, competitions and legendary performers from global sport.", keyFacts: ["Sport records are meaningful within their rules and eras."], importantPeople: ["Pelé", "Serena Williams", "Sachin Tendulkar"], importantEvents: ["First modern Olympic Games", "2022 FIFA World Cup"], relatedTopics: ["Olympics", "World History"], icon: "🏆", description: "Records, rivalries and unforgettable moments." })];

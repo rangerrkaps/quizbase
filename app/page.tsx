@@ -113,8 +113,8 @@ export default function Home() {
     href={category.name === "History" ? "/topics/history" : "#"}
     className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05]"
   >
-    <div className="mb-6 text-3xl">
-      {category.icon}
+    <div className="mb-6 text-sm font-medium uppercase tracking-widest text-blue-400">
+      {category.category}
     </div>
 
     <h4 className="text-xl font-semibold">
@@ -122,7 +122,7 @@ export default function Home() {
     </h4>
 
     <p className="mt-2 text-sm leading-6 text-zinc-500">
-      {category.description}
+      {category.summary}
     </p>
 
     <p className="mt-6 text-sm text-blue-400 opacity-0 transition group-hover:opacity-100">

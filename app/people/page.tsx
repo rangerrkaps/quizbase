@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { people } from "../data/people";
+import { people } from "../data";
 
 export default function PeoplePage() {
     const [search, setSearch] = useState("");
