@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { topics } from "../data";
+import type { Topic } from "../data/types";
 
 export default function TopicsPage() {
   return (
@@ -47,7 +48,7 @@ export default function TopicsPage() {
 
         <div className="grid gap-5 md:grid-cols-2">
 
-          {topics.map((topic) => (
+          {topics.map((topic: Topic) => (
 
             <Link
               key={topic.id}
@@ -77,7 +78,7 @@ export default function TopicsPage() {
 
                 <ul className="mt-3 space-y-2">
 
-                  {topic.keyFacts.map((fact) => (
+                  {topic.keyFacts.map((fact: string) => (
 
                     <li
                       key={fact}
@@ -97,7 +98,7 @@ export default function TopicsPage() {
 
               <div className="mt-6 flex flex-wrap gap-2">
 
-                {topic.relatedTopics.map((related) => (
+                {topic.relatedTopics.map((related: string) => (
 
                   <span
                     key={related}

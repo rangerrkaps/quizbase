@@ -5,7 +5,7 @@ export type Resource = {
 };
 
 export type Question = {
-  id?: string;
+  id: string;
   question: string;
   answer: string;
   difficulty: string;
@@ -15,7 +15,7 @@ export type Question = {
   relatedEvent?: string;
   type?: string;
   clues?: string[];
-  source?: string;
+  source: string;
 };
 
 export type Person = {

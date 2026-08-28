@@ -6,5 +6,4 @@ export const people = createPeople("Indian Science and Public Life", [
   { id: "vikram-sarabhai", name: "Vikram Sarabhai", country: "India", era: "20th century", summary: "Physicist regarded as the father of India's space programme and founding force behind ISRO.", connections: ["ISRO", "Indian space programme"] },
   { id: "satyendra-nath-bose", name: "Satyendra Nath Bose", country: "India", era: "20th century", summary: "Physicist whose work with Einstein led to Bose–Einstein statistics and bosons.", connections: ["Quantum mechanics", "Boson", "Albert Einstein"] },
   { id: "srinivasa-ramanujan", name: "Srinivasa Ramanujan", country: "India", era: "20th century", summary: "Self-taught mathematician whose discoveries in number theory influenced modern mathematics.", connections: ["Number theory", "G. H. Hardy", "Infinite series"] },
-  { id: "sam-manekshaw-india", name: "Sam Manekshaw (profile alias)", country: "India", era: "20th century", summary: "An indexed alias record retained for cross-category discovery of India's first Field Marshal.", aliases: ["Sam Manekshaw"], connections: ["Indian Army", "1971 war"], wikipedia: "Sam_Manekshaw" },
 ]);
