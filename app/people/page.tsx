@@ -5,10 +5,13 @@ import { people } from "../data";
 
 export default function PeoplePage() {
     const [search, setSearch] = useState("");
+    const [category, setCategory] = useState("All");
+    const [era, setEra] = useState("All");
+    const [country, setCountry] = useState("All");
       const filteredPeople = people.filter((person) => {
     const searchText = search.toLowerCase();
 
-    return (
+    const textMatch = (
       person.name.toLowerCase().includes(searchText) ||
       person.category.toLowerCase().includes(searchText) ||
       person.country.toLowerCase().includes(searchText) ||
@@ -19,7 +22,11 @@ export default function PeoplePage() {
         connection.toLowerCase().includes(searchText)
       )
     );
-  }); 
+    return textMatch && (category === "All" || person.category === category) && (era === "All" || person.era === era) && (country === "All" || person.country === country);
+  }).sort((first, second) => first.name.localeCompare(second.name));
+  const categories = [...new Set(people.map((person) => person.category))].sort();
+  const eras = [...new Set(people.map((person) => person.era))].sort();
+  const countries = [...new Set(people.map((person) => person.country))].sort();
   return (
     <main className="min-h-screen bg-[#09090b] text-white">
 
@@ -63,6 +70,10 @@ export default function PeoplePage() {
     className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-white outline-none placeholder:text-zinc-600 focus:border-blue-400/50"
   />
 </div>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {[["Category", category, setCategory, categories], ["Era", era, setEra, eras], ["Country", country, setCountry, countries]].map(([label, value, setter, options]) => <select key={label as string} value={value as string} onChange={(event) => (setter as (value: string) => void)(event.target.value)} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white outline-none"><option value="All">All {label as string}s</option>{(options as string[]).map((option) => <option key={option} value={option}>{option}</option>)}</select>)}
+          </div>
+          <p className="mt-4 text-sm text-zinc-500">Showing {filteredPeople.length} of {people.length} people</p>
         </p>
 
       </section>

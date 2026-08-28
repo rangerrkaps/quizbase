@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { events, people } from "../../data";
+import { events, people, questions, topics } from "../../data";
 
 export default async function EventPage({
   params,
@@ -28,6 +28,8 @@ export default async function EventPage({
       </main>
     );
   }
+
+  const relatedQuestions = questions.filter((question) => question.relatedEvent === event.id);
 
   return (
     <main className="min-h-screen bg-[#09090b] text-white">
@@ -65,9 +67,21 @@ export default async function EventPage({
         </p>
 
         <p className="mt-6 max-w-3xl text-lg leading-8 text-zinc-400">
-          {event.summary}
+          {event.description}
         </p>
 
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[["Period", event.period], ["Date range", `${event.startDate} – ${event.endDate}`], ["Location", event.location], ["Places", event.importantPlaces.join(", ")]].map(([label, value]) => <div key={label} className="rounded-xl border border-white/10 bg-white/[0.025] p-4"><p className="text-xs uppercase tracking-widest text-blue-400">{label}</p><p className="mt-2 text-sm text-zinc-300">{value}</p></div>)}
+        </div>
+
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 pb-12">
+        <h2 className="text-3xl font-bold">Causes and Participants</h2>
+        <div className="mt-6 grid gap-3 md:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-5"><p className="mb-3 text-sm font-semibold text-zinc-300">Causes</p>{event.causes.map((cause) => <p key={cause} className="mb-2 text-zinc-400">{cause}</p>)}</div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-5"><p className="mb-3 text-sm font-semibold text-zinc-300">Participants</p>{event.participants.map((participant) => <p key={participant} className="mb-2 text-zinc-400">{participant}</p>)}</div>
+        </div>
       </section>
 
 
@@ -94,6 +108,14 @@ export default async function EventPage({
 
         </div>
 
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 pb-12">
+        <h2 className="text-3xl font-bold">Consequences and Long-term Impact</h2>
+        <div className="mt-6 grid gap-3 md:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-5">{event.consequences.map((item) => <p key={item} className="mb-2 text-zinc-400">{item}</p>)}</div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-5">{event.longTermImpact.map((item) => <p key={item} className="mb-2 text-zinc-400">{item}</p>)}</div>
+        </div>
       </section>
 
 
@@ -150,19 +172,15 @@ export default async function EventPage({
 
         <div className="mt-6 flex flex-wrap gap-3">
 
-          {event.relatedTopics.map((topic) => (
-
-            <span
-              key={topic}
-              className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300"
-            >
-              {topic}
-            </span>
-
-          ))}
+          {event.relatedTopics.map((topicName) => { const topic = topics.find((item) => item.id === topicName || item.name.toLowerCase() === topicName.toLowerCase()); return topic ? <Link key={topic.id} href={`/topics/${topic.id}`} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 transition hover:border-blue-400/50 hover:text-blue-400">{topic.name}</Link> : <span key={topicName} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300">{topicName}</span>; })}
 
         </div>
 
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 pb-12">
+        <h2 className="text-3xl font-bold">Quiz Clues and Questions</h2>
+        <div className="mt-6 grid gap-3 md:grid-cols-2">{event.quizClues.map((clue) => <div key={clue} className="rounded-xl border border-white/10 bg-white/[0.025] p-5 text-zinc-400">{clue}</div>)}{relatedQuestions.map((question) => <div key={question.id} className="rounded-xl border border-blue-400/20 bg-blue-400/5 p-5"><p>{question.question}</p><p className="mt-2 text-sm text-blue-400">Answer: {question.answer}</p></div>)}</div>
       </section>
 
 

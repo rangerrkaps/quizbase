@@ -68,6 +68,7 @@ import { technology as spaceTechnology } from "./technology/space";
 import { technology as companies } from "./technology/companies";
 import { technology as inventions } from "./technology/inventions";
 import { technology as expandedTechnology } from "./technology/expanded";
+import { technology as technologyMilestones } from "./technology/milestones";
 import { cinema as films } from "./cinema/films";
 import { cinema as cinemaCatalogPeople } from "./cinema/people";
 import { cinema as awards } from "./cinema/awards";
@@ -75,14 +76,25 @@ import { cinema as hollywoodCinema } from "./cinema/hollywood";
 import { cinema as indiaCinema } from "./cinema/india";
 import { cinema as japaneseCinema } from "./cinema/japanese";
 import { cinema as europeanCinema } from "./cinema/europe";
+import { cinema as cinemaLandmarks } from "./cinema/landmarks";
 import { questions as baseQuestions } from "./questions/questions";
 import { questions as expandedQuestions } from "./questions/expanded";
 import { uniqueById } from "./helpers";
+import { createGeneratedQuestions } from "./questions/generated";
 
 export const people = uniqueById([...historyPeople, ...sciencePeople, ...politicsPeople, ...militaryPeople, ...sportsPeople, ...technologyPeople, ...artsPeople, ...literaturePeople, ...cinemaPeople, ...indiaPeople, ...ancientPeople, ...medievalPeople, ...modernPeople, ...indiaCategoryPeople, ...musicPeople, ...explorersPeople], (person) => person.name.toLowerCase());
 export const events = uniqueById([...historyEvents, ...warEvents, ...scienceEvents, ...technologyEvents, ...sportsEvents, ...cultureEvents, ...spaceEvents, ...ancientEvents, ...medievalEvents, ...modernEvents, ...revolutionEvents, ...indiaEvents]);
 export const topics = uniqueById([...scienceTopics, ...historyTopics, ...geographyTopics, ...technologyTopics, ...sportsTopics, ...cinemaTopics, ...artsTopics, ...generalTopics, ...literatureTopics, ...musicTopics, ...religionTopics, ...economicsTopics, ...politicsTopics, ...militaryTopics]);
 export const sports = uniqueById([...football, ...cricket, ...tennis, ...olympics, ...basketball, ...baseball, ...hockey, ...athletics, ...swimming, ...boxing, ...wrestling, ...gymnastics, ...formula1, ...motogp, ...golf, ...chess, ...badminton, ...tableTennis, ...volleyball, ...rugby, ...cycling]);
-export const technology = uniqueById([...computing, ...internet, ...ai, ...spaceTechnology, ...companies, ...inventions, ...expandedTechnology]);
-export const cinema = uniqueById([...films, ...cinemaCatalogPeople, ...awards, ...hollywoodCinema, ...indiaCinema, ...japaneseCinema, ...europeanCinema]);
-export const questions = uniqueById([...baseQuestions, ...expandedQuestions]);
+export const technology = uniqueById([...computing, ...internet, ...ai, ...spaceTechnology, ...companies, ...inventions, ...expandedTechnology, ...technologyMilestones]);
+export const cinema = uniqueById([...films, ...cinemaCatalogPeople, ...awards, ...hollywoodCinema, ...indiaCinema, ...japaneseCinema, ...europeanCinema, ...cinemaLandmarks]);
+export const questions = uniqueById([...baseQuestions, ...expandedQuestions, ...createGeneratedQuestions({ people, events, topics, sports, technology, cinema })].map((question) => ({
+	...question,
+	category: question.category ?? "General Knowledge",
+	topic: question.topic ?? "General Knowledge",
+	type: question.type ?? "Direct",
+	clues: question.clues ?? [],
+	relatedPerson: question.relatedPerson ?? "",
+	relatedEvent: question.relatedEvent ?? "",
+	source: question.source || "Wikipedia",
+})));

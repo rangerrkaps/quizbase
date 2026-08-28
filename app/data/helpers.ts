@@ -6,6 +6,18 @@ type PersonSeed = {
   country: string;
   era: string;
   summary: string;
+  occupation?: string;
+  birthPlace?: string;
+  deathPlace?: string;
+  nationality?: string;
+  knownFor?: string[];
+  works?: string[];
+  inventions?: string[];
+  organizations?: string[];
+  places?: string[];
+  tags?: string[];
+  notableQuotes?: string[];
+  timeline?: { date: string; description: string }[];
   aliases?: string[];
   born?: string;
   died?: string;
@@ -45,6 +57,18 @@ export const createPeople = (category: string, seeds: PersonSeed[]): Person[] =>
     born: seed.born ?? "Unknown",
     died: seed.died ?? "Living",
     summary: seed.summary,
+    occupation: seed.occupation ?? category,
+    birthPlace: seed.birthPlace ?? seed.country,
+    deathPlace: seed.deathPlace ?? "Unknown",
+    nationality: seed.nationality ?? seed.country,
+    knownFor: seed.knownFor ?? seed.connections ?? [seed.name],
+    works: seed.works ?? [],
+    inventions: seed.inventions ?? [],
+    organizations: seed.organizations ?? [],
+    places: seed.places ?? [seed.country],
+    tags: seed.tags ?? [category, seed.era],
+    notableQuotes: seed.notableQuotes ?? [],
+    timeline: seed.timeline ?? [{ date: seed.era, description: seed.summary }],
     quizClues: seed.clues ?? [seed.name, category, seed.country],
     achievements: seed.achievements ?? [`A major figure in ${category.toLowerCase()}`, `Remembered through quiz-relevant work and influence`, `Connected to ${seed.country}`],
     connections: seed.connections ?? [category, seed.country, seed.era],
@@ -59,13 +83,24 @@ type EventSeed = {
   name: string;
   category: string;
   date: string;
+  startDate?: string;
+  endDate?: string;
+  period?: string;
   location: string;
+  participants?: string[];
+  causes?: string[];
+  description?: string;
   summary: string;
   keyFacts?: string[];
   importantPeople?: string[];
   relatedTopics?: string[];
   wikipedia?: string;
   consequences?: string[];
+  longTermImpact?: string[];
+  importantPlaces?: string[];
+  relatedEvents?: string[];
+  timeline?: { date: string; description: string }[];
+  quizClues?: string[];
 };
 
 export const createEvents = (seeds: EventSeed[]): Event[] =>
@@ -82,9 +117,20 @@ export const createEvents = (seeds: EventSeed[]): Event[] =>
     return {
       ...event,
       keyFacts,
+      startDate: event.startDate ?? event.date,
+      endDate: event.endDate ?? event.date,
+      period: event.period ?? event.category,
       importantPeople,
+      participants: event.participants ?? importantPeople,
+      causes: event.causes ?? [`Developments associated with ${event.category.toLowerCase()}.`],
+      description: event.description ?? event.summary,
       relatedTopics,
       consequences: event.consequences ?? [],
+      longTermImpact: event.longTermImpact ?? event.consequences ?? [],
+      importantPlaces: event.importantPlaces ?? [event.location],
+      relatedEvents: event.relatedEvents ?? [],
+      timeline: event.timeline ?? [{ date: event.date, description: event.summary }],
+      quizClues: event.quizClues ?? keyFacts.slice(0, 5),
       resources: [wikipedia(event.wikipedia ?? event.name)],
     questions: [{
       id: `q-${event.id}`,
@@ -101,8 +147,12 @@ export const createEvents = (seeds: EventSeed[]): Event[] =>
     };
   });
 
-export const createTopic = (topic: Omit<Topic, "resources" | "questions"> & { wikipedia?: string }): Topic => ({
+export const createTopic = (topic: Omit<Topic, "resources" | "questions" | "majorConcepts" | "importantDates" | "places" | "quizClues"> & Partial<Pick<Topic, "majorConcepts" | "importantDates" | "places" | "quizClues">> & { wikipedia?: string }): Topic => ({
   ...topic,
+  majorConcepts: topic.majorConcepts ?? [topic.name, topic.category],
+  importantDates: topic.importantDates ?? [],
+  places: topic.places ?? [],
+  quizClues: topic.quizClues ?? topic.keyFacts.slice(0, 5),
   resources: [wikipedia(topic.wikipedia ?? topic.name)],
   questions: [{
     id: `q-${topic.id}`,

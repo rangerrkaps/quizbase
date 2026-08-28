@@ -1,7 +1,13 @@
+"use client";
 import Link from "next/link";
+import { useState } from "react";
 import { events } from "../data";
 
 export default function EventsPage() {
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+  const filteredEvents = events.filter((event) => `${event.name} ${event.summary} ${event.category} ${event.date} ${event.location} ${event.keyFacts.join(" ")}`.toLowerCase().includes(search.toLowerCase()) && (category === "All" || event.category === category)).sort((first, second) => first.name.localeCompare(second.name));
+  const categories = [...new Set(events.map((event) => event.category))].sort();
   return (
     <main className="min-h-screen bg-[#09090b] text-white">
 
@@ -37,6 +43,11 @@ export default function EventsPage() {
           Explore important events, turning points and moments
           that frequently appear in quizzes.
         </p>
+        <div className="mt-8 flex max-w-3xl flex-wrap gap-3">
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search events, facts and places..." className="min-w-64 flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none placeholder:text-zinc-600" />
+          <select value={category} onChange={(event) => setCategory(event.target.value)} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white outline-none"><option value="All">All categories</option>{categories.map((item) => <option key={item} value={item}>{item}</option>)}</select>
+        </div>
+        <p className="mt-4 text-sm text-zinc-500">Showing {filteredEvents.length} of {events.length} events</p>
 
       </section>
 
@@ -47,7 +58,7 @@ export default function EventsPage() {
 
         <div className="grid gap-5 md:grid-cols-2">
 
-          {events.map((event) => (
+          {filteredEvents.map((event) => (
 
             <Link
               key={event.id}
