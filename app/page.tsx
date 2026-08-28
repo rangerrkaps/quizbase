@@ -1,4 +1,16 @@
+import Link from "next/link";
 import { topics } from "./data/topics";
+
+const topLevelRoutes: Record<string, string> = {
+  People: "/people",
+  Events: "/events",
+  Topics: "/topics",
+  Sports: "/sports",
+  Technology: "/technology",
+  Cinema: "/cinema",
+  Questions: "/questions",
+  Search: "/search",
+};
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#09090b] text-white">
@@ -18,17 +30,11 @@ export default function Home() {
           </div>
 
           <div className="hidden gap-8 text-sm text-zinc-400 md:flex">
-            <a href="#" className="transition hover:text-white">
-              Topics
-            </a>
-
-            <a href="#" className="transition hover:text-white">
-              Questions
-            </a>
-
-            <a href="#" className="transition hover:text-white">
-              Resources
-            </a>
+              {Object.entries(topLevelRoutes).map(([label, href]) => (
+                <Link key={label} href={href} className="transition hover:text-white">
+                  {label}
+                </Link>
+              ))}
           </div>
 
         </div>
@@ -108,9 +114,9 @@ export default function Home() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
           {topics.map((category) => (
-  <a
-    key={category.name}
-    href={category.name === "History" ? "/topics/history" : "#"}
+    <Link
+      key={category.id}
+      href={topLevelRoutes[category.name] ?? `/topics/${category.id}`}
     className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05]"
   >
     <div className="mb-6 text-sm font-medium uppercase tracking-widest text-blue-400">
@@ -128,7 +134,7 @@ export default function Home() {
     <p className="mt-6 text-sm text-blue-400 opacity-0 transition group-hover:opacity-100">
       Explore →
     </p>
-  </a>
+  </Link>
 ))}
 
         </div>
