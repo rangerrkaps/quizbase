@@ -151,6 +151,28 @@ export default function Home() {
         </div>
       </section>
 
+      {/* TECH PREP BAND */}
+      <section className="mx-auto max-w-7xl px-6 pb-16">
+        <div className="arena-card arena-glow relative overflow-hidden p-8 md:p-12">
+          <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+            <div>
+              <div className="chip text-lime-200">🏆 New · Exun / XINO / TCS IT Wiz style</div>
+              <h2 className="mt-4 text-4xl font-black sm:text-5xl">
+                Tech Quiz Prep <span className="text-lime-300">is live.</span>
+              </h2>
+              <p className="mt-3 max-w-xl text-zinc-400">
+                Acronyms, founders, languages, platforms — plus a 15-question timed prelims
+                simulator with MCQ papers and full answer review.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3">
+              <Link href="/tech-prep/prelims" className="btn-arena btn-primary">📝 Prelims Simulator</Link>
+              <Link href="/tech-prep" className="btn-arena btn-ghost">Explore tracks →</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* HOW TO PREP */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <div className="arena-card grid gap-6 p-8 md:grid-cols-3 md:p-12">
