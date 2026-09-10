@@ -173,6 +173,26 @@ export default function Home() {
         </div>
       </section>
 
+      {/* MINI-WIKI BAND */}
+      <section className="mx-auto max-w-7xl px-6 pb-16">
+        <div className="stat-band grid items-center gap-8 p-8 md:grid-cols-[1fr_auto] md:p-12">
+          <div>
+            <div className="chip text-cyan-200">📖 New · One-stop reference</div>
+            <h2 className="mt-4 text-4xl font-black sm:text-5xl">
+              A mini-Wikipedia <span className="text-lime-300">inside the arena.</span>
+            </h2>
+            <p className="mt-3 max-w-xl text-zinc-400">
+              Search Quizbase first — then the whole of Wikipedia, live and attributed.
+              Random articles, surprise picks, full summaries with sources. Nothing invented, ever.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <Link href="/wiki" className="btn-arena btn-primary">📖 Open Mini-Wiki</Link>
+            <Link href="/wiki" className="btn-arena btn-ghost">🎲 I&apos;m feeling quizzy</Link>
+          </div>
+        </div>
+      </section>
+
       {/* HOW TO PREP */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <div className="arena-card grid gap-6 p-8 md:grid-cols-3 md:p-12">
