@@ -71,7 +71,11 @@ export default function Home() {
 
           {/* SEARCH BAR */}
 
-          <div className="mx-auto mt-10 flex max-w-2xl items-center rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 transition focus-within:border-blue-400/50">
+          <form
+            action="/search"
+            method="get"
+            className="mx-auto mt-10 flex max-w-2xl items-center rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 transition focus-within:border-blue-400/50"
+          >
 
             <span className="mr-3 text-xl text-zinc-500">
               🔍
@@ -79,11 +83,19 @@ export default function Home() {
 
             <input
               type="text"
+              name="q"
               placeholder="Search a person, event, topic or anything..."
               className="w-full bg-transparent text-white outline-none placeholder:text-zinc-600"
             />
 
-          </div>
+            <button
+              type="submit"
+              className="ml-3 shrink-0 rounded-xl bg-blue-500 px-4 py-2 text-sm font-semibold hover:bg-blue-400"
+            >
+              Search
+            </button>
+
+          </form>
 
         </div>
 

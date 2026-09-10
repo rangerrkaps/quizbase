@@ -6,8 +6,13 @@ import { cinema, events, people, questions, sports, technology, topics } from ".
 
 const searchable = (value: unknown) => JSON.stringify(value).toLowerCase();
 
+function initialQuery(): string {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
 export default function SearchPage() {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialQuery);
   const query = search.toLowerCase().trim();
   const matches = <T,>(items: T[]) => query ? items.filter((item) => searchable(item).includes(query)) : [];
   const matchingPeople = matches(people);
